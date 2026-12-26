@@ -6,7 +6,16 @@ Choose from 156 destinations, including six parking garages. Drag to look around
 
 - Select **Aerial** for a bird’s-eye view. Click the **LiDAR** reading to toggle terrain contours.
 - Select **Dusk** to change the lighting.
-- Choose **Court run** to race through four gates at Founders Court.
+
+## Free Flight
+
+Select **Free Flight** to start at the current camera position. Fly through walls, above roofs, below terrain or beyond campus. The height display measures metres above the local terrain. Select **Walk** to return to the last walking position.
+
+- Use **W/S** to fly forward or back and **A/D** to turn. The arrow keys work too. On touch screens, drag vertically to fly and sideways to turn. Release to hover.
+- Hold **Space** or **E** to climb and **Shift** or **Q** to descend. On screen, hold **Up** or **Down**.
+- Right-drag to look around, or turn on **Look** and drag. Use **Slow** for close inspection at one metre per second.
+- Press **C** to switch between forward and top-down views. Press **H** for the full campus and again to return. Moving from the overview starts flight there.
+- Choose a landmark to move to its starting viewpoint and continue flying.
 
 ## Offline use
 
