@@ -1,0 +1,15 @@
+#!/bin/sh
+# Git updates origin/main after a successful push. Ignore fetches, other
+# branches and documentation edits, including pushes of multiple commits.
+set -eu
+[ "$1" = committed ] || exit 0
+while read -r old revision ref; do
+  [ "$ref" = refs/remotes/origin/main ] || continue
+  [ "$(LC_ALL=C git reflog -1 --format='%gs' "$ref")" = 'update by push' ] || continue
+  # A push can report an all-zero old value. The reflog records the previous tip.
+  git diff --quiet "$ref@{1}" "$revision" -- campus.tgz && continue
+  if ! gh workflow run pages.yml --repo emonte02/roary-class-dash --ref main -f sync_campus=true </dev/null; then
+    echo 'Map pushed, but Class Dash sync could not start. Retry with:' >&2
+    echo 'gh workflow run pages.yml --repo emonte02/roary-class-dash --ref main -f sync_campus=true' >&2
+  fi
+done

@@ -3,6 +3,7 @@ name: Publish Virtual FIU to GitHub Pages
 on:
   push:
     branches: [main]
+    paths: [Virtual-FIU.html, campus.tgz, SHA512SUMS, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
