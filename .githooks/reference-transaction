@@ -6,8 +6,17 @@ set -eu
 while read -r old revision ref; do
   [ "$ref" = refs/remotes/origin/main ] || continue
   [ "$(LC_ALL=C git reflog -1 --format='%gs' "$ref")" = 'update by push' ] || continue
-  # A push can report an all-zero old value. The reflog records the previous tip.
-  git diff --quiet "$ref@{1}" "$revision" -- campus.tgz && continue
+  git cat-file -e "$revision:campus.tgz" 2>/dev/null || continue
+  # Push can report an all-zero old value. On the first push after a fresh
+  # clone there may also be no prior reflog entry, so compare the game pin.
+  previous=$(git reflog -2 --format='%H' "$ref" | sed -n '2p')
+  if [ -n "$previous" ]; then
+    git diff --quiet "$previous" "$revision" -- campus.tgz && continue
+  else
+    digest=$(git show "$revision:campus.tgz" | openssl dgst -sha512 -binary | openssl base64 -A)
+    if gh api repos/emonte02/roary-class-dash/contents/package-lock.json -H 'Accept: application/vnd.github.raw+json' </dev/null |
+       grep -F "sha512-$digest" >/dev/null; then continue; fi
+  fi
   if ! gh workflow run pages.yml --repo emonte02/roary-class-dash --ref main -f sync_campus=true </dev/null; then
     echo 'Map pushed, but Class Dash sync could not start. Retry with:' >&2
     echo 'gh workflow run pages.yml --repo emonte02/roary-class-dash --ref main -f sync_campus=true' >&2
