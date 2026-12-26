@@ -2,14 +2,14 @@
 
 [Explore the Modesto A. Maidique Campus](https://emonte02.github.io/virtual-fiu/) in a WebGL 2 browser.
 
-Choose from 156 destinations, including six parking garages. Drag to look around and use WASD, arrow keys or the on-screen controls to move. Hold Shift to run. Press H to hide or restore controls.
+Choose from 156 destinations, including six parking garages. Select **Walk** to explore on foot. Drag to look around and use WASD, arrow keys or the on-screen controls to move. Hold Shift to run. Press H to hide or restore controls.
 
-- Select **Aerial** for a bird’s-eye view. Click the **LiDAR** reading to toggle terrain contours.
+- From **Walk**, select **Aerial** for a bird’s-eye view. Click the **LiDAR** reading to toggle terrain contours.
 - Select **Dusk** to change the lighting.
 
 ## Free Flight
 
-Select **Free Flight** to start at the current camera position. Fly through walls, above roofs, below terrain or beyond campus. The height display measures metres above the local terrain. Select **Walk** to return to the last walking position.
+Virtual FIU opens in **Free Flight** facing Green Library. Fly through walls, above roofs, below terrain or beyond campus. The height display measures metres above the local terrain. Select **Walk** to return to the last walking position.
 
 - Use **W/S** to fly forward or back and **A/D** to turn. The arrow keys work too. On touch screens, drag vertically to fly and sideways to turn. Release to hover.
 - Hold **Space** or **E** to climb and **Shift** or **Q** to descend. On screen, hold **Up** or **Down**.
