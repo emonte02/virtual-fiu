@@ -16,4 +16,10 @@ This repository distributes the playable build. The model is an illustrative rec
 
 ## Releases
 
-Replace `Virtual-FIU.html` with a verified build and push to `main`. GitHub Actions publishes that file as the Pages homepage.
+This repository distributes two builds from the same source. The explorer runs on Pages and [Roary’s Class Dash](https://github.com/emonte02/roary-class-dash) consumes the compiled campus package.
+
+On a new publishing checkout, run `git config --local core.hooksPath .githooks` once. The hook uses Node 24 and a source checkout with dependencies installed in `../virtual-fiu`. Set `VIRTUAL_FIU_SOURCE` for a different source directory.
+
+After verifying the source build, replace and stage `Virtual-FIU.html`, then commit and push to `main` as usual. The pre-commit hook rebuilds the explorer, checks it against the staged file and stages the matching `campus.tgz` and checksums. Use a regular commit without a filename so it includes all three files.
+
+GitHub Actions verifies the checksums before publishing the explorer and [release metadata](https://emonte02.github.io/virtual-fiu/campus.json). Class Dash checks for changed package contents every 15 minutes and tests each update before deploying.

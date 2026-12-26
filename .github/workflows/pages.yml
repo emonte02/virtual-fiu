@@ -19,7 +19,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: mkdir dist && cp Virtual-FIU.html dist/index.html
+      - name: Verify and publish the paired explorer and game package
+        run: |
+          sha512sum --check --strict SHA512SUMS
+          mkdir dist
+          cp Virtual-FIU.html dist/index.html
+          integrity=$(openssl dgst -sha512 -binary campus.tgz | openssl base64 -A)
+          printf '{"revision":"%s","integrity":"sha512-%s"}\n' "$GITHUB_SHA" "$integrity" > dist/campus.json
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist

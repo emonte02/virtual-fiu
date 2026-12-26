@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+# The public repository has only the builds. Package the same source that
+# produced the staged explorer, even for an ordinary HTML-only commit.
+git diff --cached --quiet -- Virtual-FIU.html && exit 0
+source_dir=${VIRTUAL_FIU_SOURCE:-../virtual-fiu}
+npm --prefix "$source_dir" run build
+if [ "$(git hash-object "$source_dir/Virtual-FIU.html")" != "$(git rev-parse :Virtual-FIU.html)" ]; then
+  echo "Staged Virtual-FIU.html differs from the current source build. Copy and stage the verified build first." >&2
+  exit 1
+fi
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+(cd "$source_dir" && npm pack --pack-destination "$tmp")
+cp "$tmp"/fiu-virtual-campus-*.tgz campus.tgz
+shasum -a 512 Virtual-FIU.html campus.tgz > SHA512SUMS
+git add -- campus.tgz SHA512SUMS
